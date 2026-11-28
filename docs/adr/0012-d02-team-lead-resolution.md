@@ -1,6 +1,6 @@
 # ADR-0012 Resolve D-02 by team-lead decision
 
-Date: 28 November 2026 · Decided by: Aadyant Neog (team lead) · Prepared by: Claude Code, at his direction · Status: pending human owner review
+Date: 28 November 2026 · Decided by: Aadyant Neog (team lead) · Prepared by: Claude Code, at his direction · Status: owner-reviewed by Aadyant ([#74](https://github.com/AadyantNeog/SEproject/pull/74#issuecomment-7244818603)). Not an independent GitHub approval.
 
 ## Context
 

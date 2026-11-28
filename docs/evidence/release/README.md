@@ -65,6 +65,24 @@ sandbox denied access to pytest's shared temp folder. Pointing
 `TEMP`/`TMP` and `--basetemp` at a scratch folder fixed it. This was an
 environment problem, not a product defect.
 
+## Owner reviews after the candidate (#64 to #80)
+
+#64 to #72 each carry Aadyant's owner-review comment. #73 to #80 were
+reviewed after merging, in the comments below, posted from his own GitHub
+account. The commit is each PR's final head. These are owner reviews of
+his own AI-assisted work, not independent GitHub approvals.
+
+| PR | Head commit | Owner review |
+| --- | --- | --- |
+| [#73](https://github.com/AadyantNeog/SEproject/pull/73) | `115ce88` | [comment](https://github.com/AadyantNeog/SEproject/pull/73#issuecomment-7244812359), 28 November 19:47 UTC |
+| [#74](https://github.com/AadyantNeog/SEproject/pull/74) | `acd85ee` | [comment](https://github.com/AadyantNeog/SEproject/pull/74#issuecomment-7244818603), 28 November 19:48 UTC |
+| [#75](https://github.com/AadyantNeog/SEproject/pull/75) | `6bf0623` | [comment](https://github.com/AadyantNeog/SEproject/pull/75#issuecomment-7244823851), 28 November 19:48 UTC |
+| [#76](https://github.com/AadyantNeog/SEproject/pull/76) | `0bb33e7` | [comment](https://github.com/AadyantNeog/SEproject/pull/76#issuecomment-7244830344), 28 November 19:49 UTC |
+| [#77](https://github.com/AadyantNeog/SEproject/pull/77) | `51e4aac` | [comment](https://github.com/AadyantNeog/SEproject/pull/77#issuecomment-7244837178), 28 November 19:49 UTC |
+| [#78](https://github.com/AadyantNeog/SEproject/pull/78) | `b66f001` | [comment](https://github.com/AadyantNeog/SEproject/pull/78#issuecomment-7244842973), 28 November 19:50 UTC |
+| [#79](https://github.com/AadyantNeog/SEproject/pull/79) | `33082f7` | [comment](https://github.com/AadyantNeog/SEproject/pull/79#issuecomment-7244847461), 28 November 19:50 UTC |
+| [#80](https://github.com/AadyantNeog/SEproject/pull/80) | `9dbd644` | [comment](https://github.com/AadyantNeog/SEproject/pull/80#issuecomment-7244854198), 28 November 19:51 UTC |
+
 ## Acceptance status (AT-01 to AT-20)
 
 "Fixture pass" means automated synthetic evidence passed. It is not live
@@ -74,14 +92,14 @@ acceptance. The per-requirement links are in
 | AT | Fixture evidence | Still needed |
 | --- | --- | --- |
 | AT-01 MCP init, schemas, stdio, client | Fixture pass. Codex Desktop observed with both the fixture and live servers ([live evidence](../live/README.md)). | None |
-| AT-02 Video ranking | Fixture pass | None for fixtures. Live run is blocked on D-02. |
-| AT-03 Channel resolution and ranking | Fixture pass | Live run, blocked on D-02 |
-| AT-04 Personalisation, sparse sources, pagination | Fixture pass | Live run, blocked on D-02 |
-| AT-05 Hand-calculated analysis and UTC boundaries | Fixture pass ([read evidence](../read-and-privacy/README.md)) | Live analytics, blocked (`POLICY_BLOCKED`) |
-| AT-06 Constrained proposal, approval and creation | Fixture pass. Native-dialog approve observed in Codex. | Live creation is blocked |
+| AT-02 Video ranking | Fixture pass. Live run in Codex ([live](../live/README.md#live-derived-runs-fr-1-to-fr-4-and-the-fr-5-preview)). | None |
+| AT-03 Channel resolution and ranking | Fixture pass. Live run in Codex ([live](../live/README.md#live-derived-runs-fr-1-to-fr-4-and-the-fr-5-preview)). | None. Weak live matches are a quality note. |
+| AT-04 Personalisation, sparse sources, pagination | Fixture pass. Live `get_library` and `recommend_videos` in Codex ([live](../live/README.md)). | None |
+| AT-05 Hand-calculated analysis and UTC boundaries | Fixture pass ([read evidence](../read-and-privacy/README.md)). Live `analyse_library` in Codex ([live](../live/README.md)). | None |
+| AT-06 Constrained proposal, approval and creation | Fixture pass. Native-dialog approve observed in Codex. Supervised live creation passed: 16 of 16 items, 900 s ([live](../live/README.md#supervised-live-playlist-creation-fr-5)). | None |
 | AT-07 Duration, language and topic constraints | Fixture pass | None for fixtures |
 | AT-08 Reject, absent, expired, replayed, changed or wrong-account approval | Fixture pass ([write evidence](../write-and-quota/README.md)). Native reject observed in Codex. | None for fixtures |
-| AT-09 Partial, restart, ambiguous timeout, reconciliation | Fixture pass. Native resume approve and reject observed in Codex. | Live recovery is blocked |
+| AT-09 Partial, restart, ambiguous timeout, reconciliation | Fixture pass. Native resume approve and reject observed in Codex. | Live recovery is not exposed (ADR-0013). A partial or unknown live result goes to a human. |
 | AT-10 Malformed IDs, hosts, limits, private content | Fixture pass | None for fixtures |
 | AT-11 Expired or revoked tokens, scope, refresh | Fixture pass with mocked OAuth | Live token lifecycle on the test account |
 | AT-12 Prompt injection and forged approval | Fixture pass | None for fixtures |
@@ -92,7 +110,7 @@ acceptance. The per-requirement links are in
 | AT-17 Offline performance | **Pass**, all 12 targets at `283a330` and again on merged `main` `061932d` | Re-run if code changes before the tag |
 | AT-18 Skills, notes, validation, offline CI | Skill tests and validators pass. Hosted CI ran knowledge validation on #63. | Skill evaluation with the live client |
 | AT-19 Walkthroughs and live skill demo | Codex walkthrough done ([features](../features/README.md)). Live reads, live FR-1 to FR-4 and the live FR-5 preview demonstrated in Codex ([live evidence](../live/README.md#live-derived-runs-fr-1-to-fr-4-and-the-fr-5-preview)). D-02's basis is a team-lead decision (ADR-0012). | None for the demo. The supervised live `create_playlist` passed: 16 of 16 items, 900 s ([live evidence](../live/README.md#supervised-live-playlist-creation-fr-5)). Live recovery is not exposed. |
-| AT-20 Design, ADR, plan, review, trace, release | ADRs 0001–0010, [architecture](../../developer/architecture.md), coverage register, this record | **Human owner reviews** and the release tag. Stage 1 to 3 review notes were accepted by the team lead on 29 November. |
+| AT-20 Design, ADR, plan, review, trace, release | ADRs 0001–0013, owner reviews for #57 to #80, [architecture](../../developer/architecture.md), coverage register, this record | The release tag. Stage 1 to 3 review notes were accepted by the team lead on 29 November. |
 
 ## Defects and regressions found in this cycle
 

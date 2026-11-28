@@ -160,9 +160,9 @@ playlist's ID and URL, are left out. The videos are public.
   attempts for 16 items.
 - **The day.** 14 reservations under `default-project`, none open. One
   operation recorded, in state `completed`.
-- **Still to confirm.** The playlist's contents in YouTube Studio should
-  be checked by Aadyant as the account owner. It can be deleted there;
-  nothing in this project deletes playlists.
+- **Checked in YouTube Studio.** Aadyant, as the account owner, checked the
+  created playlist there ([owner review on #78](https://github.com/AadyantNeog/SEproject/pull/78#issuecomment-7244842973)).
+  It can be deleted there; nothing in this project deletes playlists.
 
 ### Planning quality (same observation as before)
 

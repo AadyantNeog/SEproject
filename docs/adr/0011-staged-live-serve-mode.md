@@ -1,6 +1,6 @@
 # ADR-0011 Stage live serve mode behind D-02
 
-Date: 28 November 2026 · Author: Claude Code, for Aadyant Neog · Status: pending human owner review
+Date: 28 November 2026 · Author: Claude Code, for Aadyant Neog · Status: owner-reviewed by Aadyant (step one [#70](https://github.com/AadyantNeog/SEproject/pull/70#issuecomment-7230589086), step two [#73](https://github.com/AadyantNeog/SEproject/pull/73#issuecomment-7244812359)). Not an independent GitHub approval.
 
 ## Context
 
@@ -61,7 +61,7 @@ and [OAuth and secret handling](../../brain/resources/08-oauth-and-secret-handli
 
 ## Amendment: step two (28 November 2026)
 
-Status: pending human owner review.
+Status: owner-reviewed by Aadyant ([#73](https://github.com/AadyantNeog/SEproject/pull/73#issuecomment-7244812359)).
 
 - **One injected check.** Discovery, recommendations, analysis, planning
   and candidate storage used to hard-code fixture-only checks. They now
