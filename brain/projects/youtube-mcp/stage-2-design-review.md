@@ -4,7 +4,7 @@ type: "review"
 title: "Stage 2 design review"
 created: "2026-11-28"
 author: "Aadyant, Jeswin and Paul"
-status: "pending-review"
+status: "recorded"
 sources: ["SDLC_and_Workflow.pdf p. 2, section 7", "docs/implementation/MASTER_PLAN.md", "docs/adr/", "docs/developer/architecture.md"]
 requirements: ["GOV-01", "GOV-02", "GOV-04"]
 ---
@@ -48,3 +48,6 @@ so fixtures and live mode can use the same code. Update the coverage and
 traceability tables in the PR that changes the requirement evidence. That
 would save having to piece the links together at release time.
 
+## Acceptance
+
+Accepted as written by Aadyant Neog, team lead, on 29 November 2026 (stated in a Claude Code session and recorded by Claude Code at his direction). This is the team lead's stage acceptance, not an instructor assessment or an independent GitHub approval.
