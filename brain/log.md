@@ -295,3 +295,7 @@ Subsequent operations must append their actual outcome here.
 ## 2026-11-28 Live approved playlist creation
 
 - Claude Code added the live video-to-playlist workflow and native-approval playlist creation (ADR-0013) for [issue #56](https://github.com/AadyantNeog/SEproject/issues/56). See [[2026-11-28-live-playlist-creation]]. The supervised live write and owner review are pending.
+
+## 2026-11-29 Personal reflections
+
+- Recorded the reflections of [[reflection-aadyant]], [[reflection-jeswin]] and [[reflection-paul]] word for word. Aadyant wrote his. Jeswin's and Paul's were passed to him and committed by him, not under their own GitHub identities.

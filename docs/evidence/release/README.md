@@ -156,8 +156,11 @@ covers the expiry.
    instructor or provider evidence, and it departs from SRS §13.2.
 4. **Live setup.** Provision the test account, OAuth client and protected
    runner, then run the supervised live demonstrations.
-5. **Reflections.** Each member writes their own reflection and
-   contribution record.
+5. **Reflections (recorded 29 November 2026).** One note per member in
+   `brain/projects/youtube-mcp/reflection-*.md`, word for word. Aadyant
+   wrote and committed his. Jeswin's and Paul's were passed to Aadyant and
+   committed by him, so they are not under their own GitHub identities
+   (GOV-01).
 6. **Release.** Re-run the checks if anything changes, then create the
    release tag.
 
