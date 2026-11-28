@@ -92,7 +92,7 @@ acceptance. The per-requirement links are in
 | AT-17 Offline performance | **Pass**, all 12 targets at `283a330` and again on merged `main` `061932d` | Re-run if code changes before the tag |
 | AT-18 Skills, notes, validation, offline CI | Skill tests and validators pass. Hosted CI ran knowledge validation on #63. | Skill evaluation with the live client |
 | AT-19 Walkthroughs and live skill demo | Codex walkthrough done ([features](../features/README.md)). Live reads, live FR-1 to FR-4 and the live FR-5 preview demonstrated in Codex ([live evidence](../live/README.md#live-derived-runs-fr-1-to-fr-4-and-the-fr-5-preview)). D-02's basis is a team-lead decision (ADR-0012). | None for the demo. The supervised live `create_playlist` passed: 16 of 16 items, 900 s ([live evidence](../live/README.md#supervised-live-playlist-creation-fr-5)). Live recovery is not exposed. |
-| AT-20 Design, ADR, plan, review, trace, release | ADRs 0001–0010, [architecture](../../developer/architecture.md), coverage register, this record | **Human owner reviews**, stage reviews and the release tag |
+| AT-20 Design, ADR, plan, review, trace, release | ADRs 0001–0010, [architecture](../../developer/architecture.md), coverage register, this record | **Human owner reviews** and the release tag. Stage 1 to 3 review notes were accepted by the team lead on 29 November. |
 
 ## Defects and regressions found in this cycle
 

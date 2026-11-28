@@ -4,7 +4,7 @@ type: "review"
 title: "Stage 3 testing and CI review"
 created: "2026-11-28"
 author: "Aadyant, Paul and Jeswin"
-status: "pending-review"
+status: "recorded"
 sources: ["SDLC_and_Workflow.pdf p. 3, section 7", ".github/workflows/ci.yml", "docs/evidence/release/README.md", "docs/evidence/skills/video-to-playlist.md"]
 requirements: ["NFR-08", "SK-05", "SK-06", "GOV-03"]
 ---
@@ -45,4 +45,6 @@ fixtures, use values that are clearly dummy credentials. When a PR fixes a
 bug, record it in the defect log and link the regression test in the
 same PR.
 
+## Acceptance
 
+Accepted as written by Aadyant Neog, team lead, on 29 November 2026 (stated in a Claude Code session and recorded by Claude Code at his direction). This is the team lead's stage acceptance, not an instructor assessment or an independent GitHub approval.
