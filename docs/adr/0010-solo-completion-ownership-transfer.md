@@ -1,6 +1,6 @@
 # ADR-0010 Transfer remaining work to Aadyant for solo completion
 
-Date: 28 November 2026 · Author: Claude Code, recorded for Aadyant Neog · Status: pending human owner review
+Date: 28 November 2026 · Author: Claude Code, recorded for Aadyant Neog · Status: owner-reviewed by Aadyant ([#58](https://github.com/AadyantNeog/SEproject/pull/58#issuecomment-7228608545)). Not an independent GitHub approval.
 
 ## Context
 

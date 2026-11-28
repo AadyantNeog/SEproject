@@ -6,8 +6,8 @@ live evidence are reported separately. There is no tagged release yet.
 
 ## Unreleased: merged to `main` at `061932d`, 28 November 2026 (PRs #57 to #63, not tagged)
 
-Implemented by Aadyant with AI assistance (Claude Code). Owner review is
-pending. J2-07, J2-08 and P2-08 were transferred from Jeswin and Paul by
+Implemented by Aadyant with AI assistance (Claude Code). Owner reviews are
+recorded on #57 to #80 ([release record](docs/evidence/release/README.md)). J2-07, J2-08 and P2-08 were transferred from Jeswin and Paul by
 team decision ([ADR-0010](docs/adr/0010-solo-completion-ownership-transfer.md)).
 
 ### Added

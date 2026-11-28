@@ -1,6 +1,6 @@
 # ADR-0013 Live playlist creation through the native approval dialog
 
-Date: 28 November 2026 · Author: Claude Code, for Aadyant Neog · Status: pending human owner review
+Date: 28 November 2026 · Author: Claude Code, for Aadyant Neog · Status: owner-reviewed by Aadyant ([#77](https://github.com/AadyantNeog/SEproject/pull/77#issuecomment-7244837178)). Not an independent GitHub approval.
 
 ## Context
 
