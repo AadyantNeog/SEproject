@@ -130,7 +130,7 @@ library details are left out.
 | 3. `check_local.py` | **Pass** | As in the first row. |
 | 4. `$brain-query`, approval ADR | **Pass** | ADR-0003, citing [[06-preview-and-human-approval]], [[11-mcp-and-agent-skill-contracts]] and [[15-implementation-boundaries-and-contracts]]. It also found that ADR-0003 still said client proof was pending. An amendment now records the proof. |
 | 4. `$brain-query`, D-02 | **Pass** | Says no instructor decision is recorded, only the team-lead decision in ADR-0012, and that the SRS §13.2 clarification is missing. |
-| 5. FR-5.5 walkthrough | Not reported | — |
+| 5. FR-5.5 walkthrough | Not run | Skipped by Aadyant in the rehearsal. The files are listed in step 5 above. |
 
 **Ranking-v2 observation.** Link fragments no longer appear among the
 matched terms. Lyric words such as `we`, `make` and `tell` now dominate,
