@@ -1,6 +1,6 @@
 # ADR-0003: Native human confirmation bound to an immutable proposal
 
-Date: 16 November 2026 · Author: Codex · Status: proposed; Windows/client proof required
+Date: 16 November 2026 · Author: Codex · Status: proposed; Windows/client proof recorded 28 November 2026 (see amendment)
 
 Task/ownership references amended 19 November 2026 under [ADR-0006](0006-equal-team-workload-and-shared-integration.md); trusted-human boundary unchanged.
 
@@ -29,3 +29,19 @@ The baseline depends on an interactive Windows desktop with Tk availability. It 
 ## Verification and links
 
 Requirements: FR-5.4/5.5, NFR-03/07. Tasks: P2-03/P2-04, A2-05/A2-06, J2-03. Acceptance: AT-06/08/12/14/19. Actual client proof, Issue/PR and test links: pending. [Authority contract](../implementation/CONTRACTS.md).
+
+## Amendment: client proof recorded (29 November 2026)
+
+The Windows and client proof this ADR required now exists:
+- **Fixture, Codex Desktop.** The native create dialog was approved and
+  rejected, and the resume dialog was approved and rejected
+  ([native approval record](../evidence/native-approval/README.md),
+  [#66](https://github.com/AadyantNeog/SEproject/pull/66), [#68](https://github.com/AadyantNeog/SEproject/pull/68)).
+- **Live.** One supervised live playlist creation was approved in the
+  native dialog ([live evidence](../evidence/live/README.md#supervised-live-playlist-creation-fr-5),
+  [#78](https://github.com/AadyantNeog/SEproject/pull/78), [ADR-0013](0013-live-approved-playlist-creation.md)).
+- **Tests.** `tests/security/test_human_approval.py` and
+  `tests/system/test_playlist_authority.py`.
+
+P2-03 and P2-04 are integrated. The decision itself is unchanged. This
+gap was found by `$brain-query` during the Stage 4 rehearsal.
