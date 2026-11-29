@@ -136,3 +136,9 @@ library details are left out.
 matched terms. Lyric words such as `we`, `make` and `tell` now dominate,
 and the top result is still a re-upload. This is a ranking-quality
 observation, not a failed acceptance case.
+
+## Release tag result
+
+**Done 29 November 2026.** Aadyant created [`v1.0.0`](https://github.com/AadyantNeog/SEproject/releases/tag/v1.0.0) on `6c57d72`.
+Items not done at release are listed in the
+[release record](../release/README.md#not-done-at-release).

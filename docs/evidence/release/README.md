@@ -10,7 +10,7 @@
 | Code-checked commit | `283a330`. The later commits change only documentation. |
 | PRs | [#57](https://github.com/AadyantNeog/SEproject/pull/57) to [#62](https://github.com/AadyantNeog/SEproject/pull/62), each with Aadyant's owner review. [#63](https://github.com/AadyantNeog/SEproject/pull/63) brought the stacked commits into `main` unchanged, and #59 was closed as superseded by it. |
 | Hosted CI | #57 and #63 passed on Linux and Windows, and the secret scan passed |
-| Release tag | `v1.0.0`, prepared 29 November 2026 on the merge of the release PR (#85). Created by Aadyant, not by an agent. |
+| Release tag | [`v1.0.0`](https://github.com/AadyantNeog/SEproject/releases/tag/v1.0.0): an annotated tag on `6c57d72` (merge of #85), created by Aadyant on 29 November 2026 at 23:03 IST, with the GitHub release published by his account. Not created by an agent. |
 
 ### Branches (all merged)
 
@@ -178,7 +178,22 @@ covers the expiry.
    wrote and committed his. Jeswin's and Paul's were passed to Aadyant and
    committed by him, so they are not under their own GitHub identities
    (GOV-01).
-6. **Release.** Re-run the checks if anything changes, then create the
-   release tag.
+6. **Release (done 29 November 2026).** Checks re-run on `f362936`, and
+   Aadyant created [`v1.0.0`](https://github.com/AadyantNeog/SEproject/releases/tag/v1.0.0) on `6c57d72`.
+
+## Not done at release
+
+These were not run or not exposed. They are recorded here, not as passed
+acceptance cases, and were not raised with the instructor:
+- the scheduled read-only check on a protected runner, and the runner vault
+  check (AT-14)
+- live token expiry and revocation (AT-11)
+- live recovery of a partial or unknown write, which is not exposed (AT-09)
+- skill evaluation in the live client (AT-18)
+- the FR-5.5 walkthrough in the Stage 4 rehearsal, which was skipped
+- teammates' own-identity commits of their reflections (GOV-01)
+
+D-02 rests on a team-lead decision (ADR-0012), which departs from SRS
+§13.2.
 
 Prepared with AI assistance. This is not a review or an acceptance record.

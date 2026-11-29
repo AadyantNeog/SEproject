@@ -7,7 +7,7 @@ live evidence are reported separately. Releases are tagged `vX.Y.Z`.
 ## v1.0.0: 29 November 2026 (PRs #57 to #85)
 
 Checked on `main` at `f362936`. The release PR changes only the version
-number and these records. The tag is created by Aadyant.
+number and these records. Tagged [`v1.0.0`](https://github.com/AadyantNeog/SEproject/releases/tag/v1.0.0) on `6c57d72` by Aadyant.
 
 Implemented by Aadyant with AI assistance (Claude Code). Owner reviews are
 recorded on #57 to #80 ([release record](docs/evidence/release/README.md)). J2-07, J2-08 and P2-08 were transferred from Jeswin and Paul by
