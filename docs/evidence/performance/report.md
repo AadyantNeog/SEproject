@@ -77,6 +77,29 @@ slower, most likely because of other load on the workstation at the time.
 It was not isolated, so read it as a second sample, not a controlled
 comparison. Both runs stay at least 10× inside every bound.
 
+## Re-run for release v1.0.0
+
+On 29 November 2026, all twelve targets were re-run on `main` at
+`f362936`, after `ranking-v2` and the local-check fix. The tracked tree was
+clean, live quota was 0, and every target passed with one warm-up and 30
+runs. Raw samples:
+[2026-11-29-main-f362936.json](2026-11-29-main-f362936.json).
+
+| Target | Median | p95 | Bound | Result |
+| --- | ---: | ---: | --- | --- |
+| Input validation, in process | 0.02 ms | 0.04 ms | p95 ≤ 100 ms | Pass |
+| Similar-video ranking, 200 | 9.66 ms | 10.29 ms | p95 ≤ 2 s | Pass |
+| Similar-channel ranking, 200 | 10.42 ms | 13.89 ms | p95 ≤ 2 s | Pass |
+| Recommendation ranking, 200 | 12.28 ms | 12.94 ms | p95 ≤ 2 s | Pass |
+| Proposal construction, 200 | 4.57 ms | 4.98 ms | p95 ≤ 2 s | Pass |
+| `find_similar_videos` (stdio) | 38.91 ms | 40.90 ms | p95 ≤ 2 s | Pass |
+| `find_similar_channels` (stdio) | 53.65 ms | 56.31 ms | p95 ≤ 2 s | Pass |
+| `recommend_videos` (stdio) | 29.99 ms | 31.43 ms | p95 ≤ 2 s | Pass |
+| `propose_playlist` (stdio) | 9.59 ms | 10.91 ms | p95 ≤ 2 s | Pass |
+| Invalid input refusal (stdio) | 0.76 ms | 0.95 ms | p95 ≤ 100 ms | Pass |
+| Cached `analyse_library` (stdio) | 7.03 ms | 7.49 ms | p95 ≤ 2 s | Pass |
+| Saved preview read (stdio) | 5.75 ms | 6.22 ms | p95 ≤ 2 s | Pass |
+
 ## Reference machine
 
 | Item | Value |

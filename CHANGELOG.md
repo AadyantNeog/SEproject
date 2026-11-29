@@ -2,9 +2,12 @@
 
 All notable changes to the YouTube Video Intelligence MCP Server. Entries
 name the task ID and the actual author of the work. Fixture evidence and
-live evidence are reported separately. There is no tagged release yet.
+live evidence are reported separately. Releases are tagged `vX.Y.Z`.
 
-## Unreleased: merged to `main` at `061932d`, 28 November 2026 (PRs #57 to #63, not tagged)
+## v1.0.0: 29 November 2026 (PRs #57 to #85)
+
+Checked on `main` at `f362936`. The release PR changes only the version
+number and these records. The tag is created by Aadyant.
 
 Implemented by Aadyant with AI assistance (Claude Code). Owner reviews are
 recorded on #57 to #80 ([release record](docs/evidence/release/README.md)). J2-07, J2-08 and P2-08 were transferred from Jeswin and Paul by

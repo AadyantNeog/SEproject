@@ -10,7 +10,7 @@
 | Code-checked commit | `283a330`. The later commits change only documentation. |
 | PRs | [#57](https://github.com/AadyantNeog/SEproject/pull/57) to [#62](https://github.com/AadyantNeog/SEproject/pull/62), each with Aadyant's owner review. [#63](https://github.com/AadyantNeog/SEproject/pull/63) brought the stacked commits into `main` unchanged, and #59 was closed as superseded by it. |
 | Hosted CI | #57 and #63 passed on Linux and Windows, and the secret scan passed |
-| Release tag | None. Only a human creates the tag, after the remaining items below. |
+| Release tag | `v1.0.0`, prepared 29 November 2026 on the merge of the release PR (#85). Created by Aadyant, not by an agent. |
 
 ### Branches (all merged)
 
@@ -30,7 +30,23 @@ were:
 6. `codex/release-candidate-evidence`: CI knowledge validation, register
    backfill, architecture page and this record
 
-## Checks on merged `main`
+## Checks for release v1.0.0
+
+All of these ran on `main` at `f362936` (merge of #84) on 29 November 2026,
+with a clean tree:
+- **Tests and lint.** 374 offline tests, Ruff check and format, and mypy
+  passed. Hosted CI passed on #84 for Linux and Windows, plus the secret
+  scan.
+- **Local check.** All five stages of `check_local.py` passed.
+- **Validators.** The planning validator passed 35 of 35. The knowledge
+  validator passed: 83 notes, 5 skills, 13 ADRs, 0 issues.
+- **Performance.** All 12 NFR-08 targets passed
+  ([re-run](../performance/report.md#re-run-for-release-v100)).
+
+The release PR (#85) changes only the package version (`1.0.0`) and these
+records, and its hosted CI must pass before the tag.
+
+## Checks on merged `main` (28 November 2026)
 
 All of these ran at `061932d`, or on a byte-identical local merge result
 before the GitHub merge:
