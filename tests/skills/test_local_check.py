@@ -55,7 +55,7 @@ async def test_reports_test_failure_as_its_own_stage(tmp_path, monkeypatch):
         local_checks, "_build", lambda root, output: output / "fake.whl"
     )
 
-    def fail_test(root):
+    def fail_test(root, workspace):
         assert root == tmp_path
         raise RuntimeError("synthetic pytest failure")
 
@@ -94,3 +94,18 @@ async def test_benchmark_uses_wheel_built_from_requested_checkout(
     monkeypatch.setattr(local_checks, "fetch_fixture_video", fetch)
     report = await local_checks.benchmark_fixture(tmp_path, 30)
     assert report["wheel_sha256"] == sha256(b"fixture wheel").hexdigest()
+
+
+def test_pytest_uses_a_private_basetemp_in_the_workspace(tmp_path, monkeypatch):
+    calls = []
+
+    class Done:
+        returncode = 0
+
+    def fake_run(command, **kwargs):
+        calls.append(command)
+        return Done()
+
+    monkeypatch.setattr(local_checks.subprocess, "run", fake_run)
+    local_checks._test(tmp_path, tmp_path / "workspace")
+    assert f"--basetemp={tmp_path / 'workspace' / 'pytest'}" in calls[0]

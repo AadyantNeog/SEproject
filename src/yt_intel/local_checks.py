@@ -130,9 +130,21 @@ def _build(root: Path, output: Path) -> Path:
     return wheels[0]
 
 
-def _test(root: Path) -> None:
+def _test(root: Path, workspace: Path) -> None:
+    # A private --basetemp avoids pytest's shared per-user temp folder, which
+    # can be left unreadable on Windows. It is removed with the workspace.
     result = subprocess.run(
-        [sys.executable, "-m", "pytest", "-m", "not live", "-q"],
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            "-m",
+            "not live",
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            f"--basetemp={workspace / 'pytest'}",
+        ],
         cwd=root,
         env={**os.environ, "PYTHONPATH": str(root / "src")},
         stdout=subprocess.DEVNULL,
@@ -159,7 +171,7 @@ async def check_local(root: Path) -> dict[str, Stage]:
                     "passed", "Built one wheel without dependency installation."
                 )
                 active = "test"
-                _test(root)
+                _test(root, workspace)
                 stages["test"] = _stage(
                     "passed", "The checkout's offline pytest suite passed."
                 )
