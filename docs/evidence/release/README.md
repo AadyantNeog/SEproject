@@ -117,6 +117,7 @@ acceptance. The per-requirement links are in
 | ID | Found in | Defect | Fix | Regression test |
 | --- | --- | --- | --- | --- |
 | D-2026-11-28-1 | J2-08 probe | `compare_periods` reported denied or unrequested sources as `0 → 0` "no events", which presented missing evidence as zero activity | Compare only retrieved sources. Warn about not-requested sources. | `test_denied_and_unrequested_sources_are_not_reported_as_zero` (fails on the old code), `test_unretrieved_sources_are_not_compared_as_zero_activity` |
+| D-2026-11-29-1 | Stage 4 rehearsal | `check_local.py` failed its test stage on the workstation: pytest's shared per-user temp folder was access-denied | `check_local` gives pytest a private `--basetemp` inside its own workspace | `test_pytest_uses_a_private_basetemp_in_the_workspace` |
 | D-2026-11-28-2 | J2-07 audit | The runbook needed a live disconnect, but the CLI had only `auth` | Added `yt-intel disconnect` | `test_cli_disconnect_*` |
 
 Live runs also showed three ranking-quality weaknesses: link tokens in

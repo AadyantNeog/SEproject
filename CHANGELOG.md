@@ -64,6 +64,9 @@ team decision ([ADR-0010](docs/adr/0010-solo-completion-ownership-transfer.md)).
 
 ### Fixed
 
+- **Local check temp folder.** `check_local.py` now runs pytest with a
+  private `--basetemp` in its workspace, so an unreadable shared pytest
+  temp folder no longer fails the test stage (D-2026-11-29-1).
 - Period comparison no longer reports denied, unavailable or unrequested
   library sources as zero activity (J2-08).
 
