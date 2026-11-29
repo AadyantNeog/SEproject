@@ -12,14 +12,15 @@ The SDLC brief (§7) lists the Stage 4 items:
 
 This sheet gives each item a script, expected results and a fallback. It is
 a plan, not a record. Mark each step pass, fail or blocked on the day, with
-the actual output.
+the actual output. The rehearsal on 29 November 2026 is recorded at
+the end.
 
 ## Before the session
 
 - **Update and check.** Pull `main`, then run `scripts/check_local.py` once
   to warm up.
-- **Codex servers.** Open Codex Desktop with `yt-intel-fixture` enabled.
-  Enable `yt-intel-live` too if D-02 allows and a test account exists.
+- **Codex servers.** Open Codex Desktop with `yt-intel-fixture` and
+  `yt-intel-live` enabled.
 - **Resume step.** Run `scripts/seed_resume_fixture.py` and keep the
   operation ID it prints.
 - **Open these files** for the walkthrough:
@@ -40,11 +41,11 @@ Expected FR-4 result: playlist additions 0 → 4, subscriptions 1 → 0, and
 the likes trend reported as unavailable
 ([read evidence](../read-and-privacy/README.md)).
 
-**Live.** If D-02 is resolved and a test account exists, call `live_status`,
-`get_video` and `get_library` on `yt-intel-live`. Otherwise, show
-`live_status` reporting D-02 unresolved and a derived tool returning
-`POLICY_BLOCKED`. Say plainly that live FR-1 to FR-5 is **blocked by
-policy, not passed**, as SRS §13.2 requires.
+**Live.** Call `live_status` and `find_similar_videos` (for example on
+`dQw4w9WgXcQ`, limit 5) on `yt-intel-live`. Say plainly that D-02 was
+resolved by team-lead decision ([ADR-0012](../../adr/0012-d02-team-lead-resolution.md)),
+not by the instructor, which departs from SRS §13.2. A second live
+playlist creation is not needed; the supervised one is already recorded.
 
 ## 2. Product skill end to end (about 5 min)
 
@@ -106,3 +107,32 @@ recorded as blocked with the instructor:
 1. Re-run the checks on the final `main` commit.
 2. Update the [release record](../release/README.md).
 3. A human creates the tag and the GitHub release from `CHANGELOG.md`.
+
+## Rehearsal record (29 November 2026)
+
+Run by Aadyant in Codex Desktop on `main` at `42be070`, using the fixture
+server and his own live account. Outputs were pasted into the Claude Code
+session and checked against the expected results above. Live channel and
+library details are left out.
+
+| Step | Result | Observed |
+| --- | --- | --- |
+| Before: `check_local.py` | **Pass** (after fix) | The first run failed its test stage: pytest's shared temp folder was access-denied (D-2026-11-29-1). Fixed in [#83](https://github.com/AadyantNeog/SEproject/pull/83). The rerun passed build, test, start, fetch and cleanup. |
+| 1. FR-1 | **Pass** | `vidIndex002`, score 0.4382, `ranking-v2`. Audio unknown, with the metadata-only warning. 2 retrieved, 1 usable. |
+| 1. FR-2 | **Pass** | Query Craft, score 0.3039, `channel-ranking-v2`. Sample 1 attempted, 1 usable, `first-accessible-uploads-v1`. |
+| 1. FR-3 (720 s) | **Pass** | Empty, as expected. 720 s unused, with the reason given. |
+| 1. FR-3 (1300 s) | **Pass** | `vidIndex001`, 1,200 s, `en-US` audio. 100 s unused. |
+| 1. FR-4 | **Pass** | Playlist additions 0 → 4, subscriptions 1 → 0, likes trend unavailable. Periods given in IST and converted to UTC. |
+| 1. FR-5 preview | **Pass** | 1 video, 600 of 720 s. 1 excluded for audio mismatch. Nothing created. The stored `fixture-recommendations` set reports `ranking-v1`, the version it was built with. |
+| 1. Live | **Pass** | `live_status`: account connected, D-02 resolved, 14 tools, none blocked. `find_similar_videos` on `dQw4w9WgXcQ`: 5 results with `ranking-v2`, 169 usable candidates, truncated. No `https` or `lnk` terms among the matched terms. |
+| 2. `$video-to-playlist` | **Pass** | Reserved 2,583 general and 12 search units before the seed. Seed `vidIndex002`, one similar video, preview "Stage 4 demo" of 1 video and 1,200 of 1,800 s, seed excluded. `prepare_creation` gave `not_started`, then `create_playlist` gave `completed`: 1 item, 1,200 s. The fixture server writes only after an approve decision from the native dialog. |
+| 2. Resume (optional) | Not run | — |
+| 3. `check_local.py` | **Pass** | As in the first row. |
+| 4. `$brain-query`, approval ADR | **Pass** | ADR-0003, citing [[06-preview-and-human-approval]], [[11-mcp-and-agent-skill-contracts]] and [[15-implementation-boundaries-and-contracts]]. It also found that ADR-0003 still said client proof was pending. An amendment now records the proof. |
+| 4. `$brain-query`, D-02 | **Pass** | Says no instructor decision is recorded, only the team-lead decision in ADR-0012, and that the SRS §13.2 clarification is missing. |
+| 5. FR-5.5 walkthrough | Not reported | — |
+
+**Ranking-v2 observation.** Link fragments no longer appear among the
+matched terms. Lyric words such as `we`, `make` and `tell` now dominate,
+and the top result is still a re-upload. This is a ranking-quality
+observation, not a failed acceptance case.
