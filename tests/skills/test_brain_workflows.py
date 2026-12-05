@@ -249,3 +249,31 @@ async def test_brain_skills_are_discoverable_as_mcp_resources() -> None:
                     .decode("utf-8")
                 )
                 assert res.text == canonical
+
+
+def test_submission_skill_copies_match_and_drift_is_reported(tmp_path: Path) -> None:
+    """The skills/ copies keep working links and fail validation if they drift."""
+    validator = _load_validator()
+    for name, relative in validator.SUBMISSION_SKILL_COPIES.items():
+        copy = ROOT / relative
+        assert copy.read_text(encoding="utf-8") == validator.submission_skill_copy(
+            ROOT, name
+        )
+        text = copy.read_text(encoding="utf-8")
+        for href in validator._extract_md_links(text):
+            if "://" not in href and not href.startswith("#"):
+                assert (copy.parent / href.partition("#")[0]).exists(), href
+
+    base = tmp_path / "repo"
+    (base / ".agents/skills/local-check").mkdir(parents=True)
+    (base / "docs").mkdir()
+    (base / "docs/runbook.md").write_text("runbook", encoding="utf-8")
+    (base / ".agents/skills/local-check/SKILL.md").write_text(
+        "---\nname: local-check\ndescription: d\n---\n"
+        "See [runbook](../../../docs/runbook.md).\n",
+        encoding="utf-8",
+    )
+    copy_text = validator.submission_skill_copy(base, "local-check")
+    assert "(../../docs/runbook.md)" in copy_text
+    assert "Copy of .agents/skills/local-check/SKILL.md" in copy_text
+
