@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 from dataclasses import dataclass, field
@@ -33,6 +34,15 @@ REQUIRED_NOTE_FIELDS = (
 REQUIRED_PARA_DIRS = ("inbox", "projects", "areas", "resources", "archive")
 BRAIN_META_FILES = frozenset({"index.md", "log.md", "schema.md"})
 MIN_RESEARCH_NOTES = 10
+# The course submission names these paths. `.agents/skills/` stays canonical
+# because clients discover skills there; the copies must match it.
+SUBMISSION_SKILL_COPIES = {
+    "brain-ingest": Path("skills/brain/brain-ingest/SKILL.md"),
+    "brain-query": Path("skills/brain/brain-query/SKILL.md"),
+    "brain-refine": Path("skills/brain/brain-refine/SKILL.md"),
+    "local-check": Path("skills/local-check/SKILL.md"),
+    "video-to-playlist": Path("skills/video-to-playlist/SKILL.md"),
+}
 
 _FRONTMATTER_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", re.DOTALL)
 _FENCED_CODE_RE = re.compile(r"```.*?```", re.DOTALL)
@@ -173,6 +183,48 @@ def _distilled_citations_in_text(
         ):
             cited.add(resolved.stem)
     return cited
+
+
+def submission_skill_copy(root: Path, name: str) -> str:
+    """Return the expected submission copy of a canonical skill.
+
+    Relative Markdown links are rewritten for the copy's folder depth, and a
+    comment after the frontmatter names the canonical file.
+    """
+    source = root / ".agents" / "skills" / name / "SKILL.md"
+    target_dir = (root / SUBMISSION_SKILL_COPIES[name]).parent
+    text = source.read_text(encoding="utf-8")
+
+    def rewrite(match: re.Match[str]) -> str:
+        href = match.group(1)
+        if "://" in href or href.startswith(("#", "mailto:")):
+            return match.group(0)
+        path_part, sep, anchor = href.partition("#")
+        resolved = (source.parent / path_part).resolve()
+        relative = os.path.relpath(resolved, target_dir).replace(os.sep, "/")
+        return match.group(0).replace(f"({href})", f"({relative}{sep}{anchor})")
+
+    text = _MD_LINK_RE.sub(rewrite, text)
+    notice = (
+        f"<!-- Copy of .agents/skills/{name}/SKILL.md for the submission layout. "
+        "Edit the original, then run "
+        "`python scripts/validate_knowledge.py --write-skill-copies`. -->\n"
+    )
+    match = _FRONTMATTER_RE.match(text)
+    if match is None:
+        return notice + text
+    return text[: match.end()] + notice + text[match.end() :]
+
+
+def write_submission_skill_copies(root: Path) -> list[Path]:
+    """Write every submission skill copy from its canonical skill."""
+    written = []
+    for name, relative in SUBMISSION_SKILL_COPIES.items():
+        target = root / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(submission_skill_copy(root, name), encoding="utf-8")
+        written.append(target)
+    return written
 
 
 def validate_knowledge(
@@ -404,6 +456,26 @@ def validate_knowledge(
                     "skill must cite at least one distilled note in brain/resources/",
                 )
 
+    # 4b. Submission copies of the skills must match the canonical skills
+    if skills_dir.is_dir() and (root / "skills").is_dir():
+        for name, relative in SUBMISSION_SKILL_COPIES.items():
+            if not (skills_dir / name / "SKILL.md").is_file():
+                continue
+            copy_path = root / relative
+            if not copy_path.is_file():
+                report.add_issue(
+                    "skill-copy", copy_path, f"missing submission copy of {name}"
+                )
+            elif copy_path.read_text(encoding="utf-8") != submission_skill_copy(
+                root, name
+            ):
+                report.add_issue(
+                    "skill-copy",
+                    copy_path,
+                    f"differs from .agents/skills/{name}/SKILL.md; "
+                    "run --write-skill-copies",
+                )
+
     # 5. Validate ADRs under docs/adr/*.md
     adr_dir = root / "docs" / "adr"
     if adr_dir.is_dir():
@@ -494,7 +566,15 @@ def main(argv: list[str] | None = None) -> int:
         dest="as_json",
         help="Emit machine-readable JSON summary.",
     )
+    parser.add_argument(
+        "--write-skill-copies",
+        action="store_true",
+        help="Regenerate the skills/ submission copies, then validate.",
+    )
     args = parser.parse_args(argv)
+    if args.write_skill_copies:
+        for path in write_submission_skill_copies(args.root.resolve()):
+            print(f"wrote {path}")
     report = validate_knowledge(args.root)
 
     if args.as_json:
