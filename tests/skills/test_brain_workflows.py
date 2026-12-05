@@ -276,4 +276,3 @@ def test_submission_skill_copies_match_and_drift_is_reported(tmp_path: Path) -> 
     copy_text = validator.submission_skill_copy(base, "local-check")
     assert "(../../docs/runbook.md)" in copy_text
     assert "Copy of .agents/skills/local-check/SKILL.md" in copy_text
-
